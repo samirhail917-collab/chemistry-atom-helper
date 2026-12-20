@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atom Helper | SciNexa</title>
+<meta name="description" content="Free atom helper for students: work out protons, neutrons and electrons and count atoms in molecules, step by step.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1020;color:#eef2ff;line-height:1.55}
+header,main,footer{max-width:920px;margin:auto;padding:24px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.sub{color:#c7d2fe;font-size:1.1rem}a{color:#93c5fd}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.links a{background:#1e293b;border:1px solid #334155;border-radius:999px;padding:8px 14px;text-decoration:none}
+.card{background:#111827;border:1px solid #334155;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 16px 40px #0008}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}label{font-weight:700;color:#c7d2fe}input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1.05rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.result{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:14px;text-align:center}.result b{display:block;font-size:2rem;color:#38bdf8}
+.work{background:#0f172a;border-left:4px solid #38bdf8;border-radius:8px;padding:12px 16px;margin-top:16px;white-space:pre-line}
+button{background:#1e293b;color:#eef2ff;border:1px solid #475569;border-radius:999px;padding:8px 14px;margin:4px;cursor:pointer;font-size:1rem}button:hover{border-color:#38bdf8}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #334155;padding:10px;text-align:left}footer{color:#a5b4fc}.error{color:#fca5a5}
+</style>
+</head>
+<body>
+<header>
+<p>⚛️ SciNexa Chemistry</p>
+<h1>Atom Helper</h1>
+<p class="sub">Solve the problems from the atom video step by step: find protons, neutrons and electrons, then count the atoms in a molecule.</p>
+<nav class="links"><a href="https://youtu.be/fsvYPwKcyFA">▶ Watch: What Is an Atom?</a><a href="https://samirhail917-collab.github.io/chemistry-atom-quiz/">❓ Atom Quiz</a><a href="https://samirhail917-collab.github.io/chemistry-periodic-table/">🧪 Periodic Table</a></nav>
+</header>
+<main>
+<section class="card">
+<h2>1. Protons, neutrons and electrons</h2>
+<p>Copy the atomic number and mass number from your question. Leave the charge at 0 for a neutral atom.</p>
+<div class="grid">
+<label>Atomic number (Z)<input id="z" type="number" min="1" max="118" value="8"></label>
+<label>Mass number (A)<input id="a" type="number" min="1" value="16"></label>
+<label>Charge<input id="charge" type="number" min="-4" max="4" value="0"></label>
+</div>
+<p>Try an example:
+<button data-z="6" data-a="12" data-c="0">Carbon-12</button>
+<button data-z="8" data-a="16" data-c="0">Oxygen-16</button>
+<button data-z="11" data-a="23" data-c="1">Sodium ion, Na⁺</button>
+<button data-z="17" data-a="35" data-c="-1">Chloride ion, Cl⁻</button></p>
+<div class="results">
+<div class="result">Element<b id="element">–</b><span id="elementName"></span></div>
+<div class="result">Protons<b id="protons">–</b>in the nucleus (+1)</div>
+<div class="result">Neutrons<b id="neutrons">–</b>in the nucleus (0)</div>
+<div class="result">Electrons<b id="electrons">–</b>around the nucleus (−1)</div>
+</div>
+<p class="work" id="working" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>2. Count atoms in a molecule</h2>
+<p>Type a formula such as H2O, CO2, C6H12O6 or Ca(OH)2. A small number after a symbol tells you how many atoms of that element there are.</p>
+<label>Formula<input id="formula" type="text" value="H2O" autocomplete="off" spellcheck="false"></label>
+<p><button class="formula" data-f="H2O">H₂O</button><button class="formula" data-f="CO2">CO₂</button><button class="formula" data-f="C6H12O6">C₆H₁₂O₆</button><button class="formula" data-f="Ca(OH)2">Ca(OH)₂</button></p>
+<p class="work" id="formulaOut" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Remember</h2>
+<table><tr><th>Particle</th><th>Charge</th><th>Where it is</th></tr>
+<tr><td>Proton</td><td>+1</td><td>Nucleus</td></tr>
+<tr><td>Neutron</td><td>0</td><td>Nucleus</td></tr>
+<tr><td>Electron</td><td>−1</td><td>Shells around the nucleus</td></tr></table>
+<p><strong>Atomic number = protons.</strong><br><strong>Mass number = protons + neutrons.</strong><br><strong>Neutrons = mass number − atomic number.</strong></p>
+<p>When you can solve these without help, test yourself in the <a href="https://samirhail917-collab.github.io/chemistry-atom-quiz/">Atom Quiz</a>.</p>
+</section>
+</main>
+<footer>Free and offline-friendly after loading. Made for students learning chemistry.</footer>
+<script>
+const elements=[["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"],["K","Potassium"],["Ca","Calcium"]];
+const $=id=>document.getElementById(id);
+function solveAtom(){
+ const z=Number($("z").value),a=Number($("a").value),charge=Number($("charge").value);
+ const out=$("working");out.classList.remove("error");
+ if(!Number.isInteger(z)||!Number.isInteger(a)||!Number.isInteger(charge)||z<1||z>118||a<z||z-charge<0){
+  $("element").textContent=$("protons").textContent=$("neutrons").textContent=$("electrons").textContent="–";$("elementName").textContent="";
+  out.textContent="Please check your numbers: the atomic number must be 1–118, the mass number cannot be smaller than the atomic number, and electrons cannot be below 0.";out.classList.add("error");return;
+ }
+ const neutrons=a-z,electrons=z-charge,el=elements[z-1];
+ $("element").textContent=el?el[0]:"Z = "+z;$("elementName").textContent=el?el[1]:"element name shown for the first 20";
+ $("protons").textContent=z;$("neutrons").textContent=neutrons;$("electrons").textContent=electrons;
+ const kind=charge===0?"a neutral atom (protons = electrons)":charge>0?"a positive ion (it has lost electrons)":"a negative ion (it has gained electrons)";
+ out.textContent="Step 1: Protons = atomic number = "+z+".\nStep 2: Neutrons = mass number − atomic number = "+a+" − "+z+" = "+neutrons+".\nStep 3: Electrons = protons − charge = "+z+" − ("+charge+") = "+electrons+".\nThis is "+kind+".";
+}
+["z","a","charge"].forEach(id=>$(id).addEventListener("input",solveAtom));
+document.querySelectorAll("button[data-z]").forEach(b=>b.onclick=()=>{$("z").value=b.dataset.z;$("a").value=b.dataset.a;$("charge").value=b.dataset.c;solveAtom();});
+function countFormula(text){
+ const stack=[{}];let i=0;
+ const add=(counts,symbol,n)=>counts[symbol]=(counts[symbol]||0)+n;
+ while(i<text.length){
+  const ch=text[i];
+  if(ch==="("){stack.push({});i++;}
+  else if(ch===")"){
+   if(stack.length<2)throw new Error("extra bracket");
+   const group=stack.pop();i++;let digits="";
+   while(i<text.length&&/[0-9]/.test(text[i]))digits+=text[i++];
+   const mult=digits?Number(digits):1;
+   Object.entries(group).forEach(([s,n])=>add(stack[stack.length-1],s,n*mult));
+  }else if(/[A-Z]/.test(ch)){
+   let symbol=ch;i++;
+   if(i<text.length&&/[a-z]/.test(text[i]))symbol+=text[i++];
+   let digits="";
+   while(i<text.length&&/[0-9]/.test(text[i]))digits+=text[i++];
+   add(stack[stack.length-1],symbol,digits?Number(digits):1);
+  }else throw new Error("bad character");
+ }
+ if(stack.length!==1||Object.keys(stack[0]).length===0)throw new Error("unfinished");
+ return stack[0];
+}
+function solveFormula(){
+ const text=$("formula").value.trim().replace(/\s+/g,"");const out=$("formulaOut");out.classList.remove("error");
+ try{
+  const counts=countFormula(text);const total=Object.values(counts).reduce((s,n)=>s+n,0);
+  out.textContent=Object.entries(counts).map(([s,n])=>s+": "+n+" atom"+(n===1?"":"s")).join("\n")+"\nTotal: "+total+" atoms in one molecule of "+text+".";
+ }catch(e){out.textContent="Please type a formula such as H2O, CO2 or Ca(OH)2. Element symbols start with a capital letter.";out.classList.add("error");}
+}
+$("formula").addEventListener("input",solveFormula);
+document.querySelectorAll("button.formula").forEach(b=>b.onclick=()=>{$("formula").value=b.dataset.f;solveFormula();});
+solveAtom();solveFormula();
+</script>
+</body>
+</html>
